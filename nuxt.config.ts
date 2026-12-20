@@ -9,7 +9,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteUrl: 'https://elzaeem-six.vercel.app',
+      siteUrl: 'https://elhagmohamedelzaeem.com',
     },
   },
 

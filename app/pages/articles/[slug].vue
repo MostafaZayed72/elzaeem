@@ -43,6 +43,7 @@ useSeoMeta({
 })
 
 useHead({
+  link: [{ rel: 'canonical', href: () => `${siteOrigin}/articles/${slug.value}` }],
   script: [
     {
       type: 'application/ld+json',

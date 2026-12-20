@@ -5,6 +5,11 @@ const config = useRuntimeConfig()
 const requestUrl = useRequestURL()
 const siteOrigin = requestUrl.origin || config.public.siteUrl
 const ogImageUrl = `${siteOrigin}/images/logo.jpg`
+const canonicalUrl = `${siteOrigin}/articles`
+
+useHead({
+  link: [{ rel: 'canonical', href: canonicalUrl }],
+})
 
 useSeoMeta({
   title: `المقالات ونصائح نقل الأثاث | ${businessInfo.fullName}`,

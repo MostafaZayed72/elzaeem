@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { businessInfo } from '~/data/business'
+import { getPublishedArticles } from '~/data/business'
+
+const latestArticles = computed(() => getPublishedArticles().slice(0, 3))
 </script>
 
 <template>
@@ -21,7 +23,7 @@ import { businessInfo } from '~/data/business'
 
       <div class="mt-12 grid gap-6 md:grid-cols-3">
         <article
-          v-for="(article, index) in businessInfo.articles"
+          v-for="(article, index) in latestArticles"
           :key="article.id"
           class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900/70"
           data-aos="fade-up"

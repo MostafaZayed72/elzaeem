@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { businessInfo } from '~/data/business'
+import { businessInfo, getPublishedArticles } from '~/data/business'
 
 const config = useRuntimeConfig()
 const requestUrl = useRequestURL()
@@ -31,18 +31,20 @@ useSeoMeta({
   twitterImage: ogImageUrl,
 })
 
+const publishedArticles = computed(() => getPublishedArticles())
+
 const selectedCategory = ref('الكل')
 
 const categories = computed(() => {
-  const unique = new Set(businessInfo.articles.map((a) => a.category))
+  const unique = new Set(publishedArticles.value.map((a) => a.category))
   return ['الكل', ...Array.from(unique)]
 })
 
 const filteredArticles = computed(() => {
   if (selectedCategory.value === 'الكل') {
-    return businessInfo.articles
+    return publishedArticles.value
   }
-  return businessInfo.articles.filter((a) => a.category === selectedCategory.value)
+  return publishedArticles.value.filter((a) => a.category === selectedCategory.value)
 })
 </script>
 

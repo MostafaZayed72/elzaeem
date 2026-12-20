@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { businessInfo } from '~/data/business'
+import { businessInfo, getPublishedArticles } from '~/data/business'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
 
+const publishedArticles = computed(() => getPublishedArticles())
+
 const article = computed(() =>
-  businessInfo.articles.find((item) => item.slug === slug.value)
+  publishedArticles.value.find((item) => item.slug === slug.value)
 )
 
 if (!article.value) {
@@ -16,7 +18,7 @@ if (!article.value) {
 }
 
 const relatedArticles = computed(() =>
-  businessInfo.articles.filter((item) => item.slug !== slug.value)
+  publishedArticles.value.filter((item) => item.slug !== slug.value).slice(0, 2)
 )
 
 const config = useRuntimeConfig()
@@ -128,6 +130,17 @@ useHead({
         <p v-for="(paragraph, idx) in article.content" :key="idx">
           {{ paragraph }}
         </p>
+
+        <section
+          v-for="(sec, sIdx) in article.sections"
+          :key="sIdx"
+          class="pt-4"
+        >
+          <h2 class="mb-3 text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+            {{ sec.heading }}
+          </h2>
+          <p>{{ sec.body }}</p>
+        </section>
       </div>
 
       <!-- CTA Box -->

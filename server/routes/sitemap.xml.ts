@@ -1,15 +1,16 @@
-import { businessInfo } from '../../app/data/business'
+import { getEgyptTodayDate, getPublishedArticles } from '../../app/data/business'
 
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig()
   const siteUrl = (config.public.siteUrl || 'https://elhagmohamedelzaeem.com').replace(/\/$/, '')
+  const today = getEgyptTodayDate()
 
   const staticRoutes = [
-    { loc: `${siteUrl}/`, changefreq: 'weekly', priority: '1.0', lastmod: new Date().toISOString().split('T')[0] },
-    { loc: `${siteUrl}/articles`, changefreq: 'daily', priority: '0.9', lastmod: new Date().toISOString().split('T')[0] },
+    { loc: `${siteUrl}/`, changefreq: 'weekly', priority: '1.0', lastmod: today },
+    { loc: `${siteUrl}/articles`, changefreq: 'daily', priority: '0.9', lastmod: today },
   ]
 
-  const articleRoutes = businessInfo.articles.map((article) => ({
+  const articleRoutes = getPublishedArticles().map((article) => ({
     loc: `${siteUrl}/articles/${article.slug}`,
     changefreq: 'monthly',
     priority: '0.8',

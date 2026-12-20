@@ -19,14 +19,27 @@ const relatedArticles = computed(() =>
   businessInfo.articles.filter((item) => item.slug !== slug.value)
 )
 
+const config = useRuntimeConfig()
+const requestUrl = useRequestURL()
+const siteOrigin = requestUrl.origin || config.public.siteUrl
+const articleImageUrl = computed(() => `${siteOrigin}${article.value?.image || '/images/logo.jpg'}`)
+
 useSeoMeta({
   title: () => article.value?.seoTitle || businessInfo.fullName,
   description: () => article.value?.seoDescription || businessInfo.tagline,
   keywords: () => article.value?.keywords || '',
+  ogSiteName: businessInfo.fullName,
+  ogLocale: 'ar_AR',
+  ogType: 'article',
+  ogUrl: () => `${siteOrigin}/articles/${slug.value}`,
   ogTitle: () => article.value?.seoTitle || businessInfo.fullName,
   ogDescription: () => article.value?.seoDescription || businessInfo.tagline,
-  ogImage: () => article.value?.image || '/images/logo.jpg',
-  ogType: 'article',
+  ogImage: articleImageUrl,
+  ogImageAlt: () => article.value?.title || businessInfo.fullName,
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => article.value?.seoTitle || businessInfo.fullName,
+  twitterDescription: () => article.value?.seoDescription || businessInfo.tagline,
+  twitterImage: articleImageUrl,
 })
 
 useHead({
@@ -39,7 +52,7 @@ useHead({
           '@type': 'Article',
           headline: article.value?.title,
           description: article.value?.seoDescription,
-          image: article.value?.image,
+          image: articleImageUrl.value,
           datePublished: article.value?.publishedAt,
           author: {
             '@type': 'Organization',

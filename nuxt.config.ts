@@ -7,6 +7,12 @@ export default defineNuxtConfig({
 
   modules: ['@nuxtjs/color-mode'],
 
+  runtimeConfig: {
+    public: {
+      siteUrl: 'https://elzaeem-six.vercel.app',
+    },
+  },
+
   colorMode: {
     classSuffix: '',
     preference: 'system',

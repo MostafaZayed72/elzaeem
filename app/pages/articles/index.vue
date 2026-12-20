@@ -1,14 +1,29 @@
 <script setup lang="ts">
 import { businessInfo } from '~/data/business'
 
+const config = useRuntimeConfig()
+const requestUrl = useRequestURL()
+const siteOrigin = requestUrl.origin || config.public.siteUrl
+const ogImageUrl = `${siteOrigin}/images/logo.jpg`
+
 useSeoMeta({
   title: `المقالات ونصائح نقل الأثاث | ${businessInfo.fullName}`,
   description:
     'مقالات وإرشادات عملية حول ونش رفع الأثاث الهيدروليك، تغليف الصيني والمطبخ، ونقل العفش في يوم واحد بالإسكندرية والمحافظات.',
+  ogSiteName: businessInfo.fullName,
+  ogLocale: 'ar_AR',
+  ogType: 'website',
+  ogUrl: `${siteOrigin}/articles`,
   ogTitle: `المقالات ونصائح نقل الأثاث | ${businessInfo.fullName}`,
   ogDescription:
     'دليلك الشامل لنقل ورفع الأثاث بأمان، تغليف المقتنيات الحساسة، واختيار الونش المناسب.',
-  ogImage: '/images/gallery-winch.jpg',
+  ogImage: ogImageUrl,
+  ogImageAlt: `المقالات ونصائح نقل الأثاث | ${businessInfo.fullName}`,
+  twitterCard: 'summary_large_image',
+  twitterTitle: `المقالات ونصائح نقل الأثاث | ${businessInfo.fullName}`,
+  twitterDescription:
+    'دليلك الشامل لنقل ورفع الأثاث بأمان، تغليف المقتنيات الحساسة، واختيار الونش المناسب.',
+  twitterImage: ogImageUrl,
 })
 
 const selectedCategory = ref('الكل')

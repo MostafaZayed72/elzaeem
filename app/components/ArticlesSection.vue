@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { businessInfo, type ArticleItem } from '~/data/business'
-
-const activeArticle = ref<ArticleItem | null>(null)
+import { businessInfo } from '~/data/business'
 </script>
 
 <template>
@@ -29,14 +27,17 @@ const activeArticle = ref<ArticleItem | null>(null)
           data-aos="fade-up"
           :data-aos-delay="index * 100"
         >
-          <div class="aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+          <NuxtLink
+            :to="`/articles/${article.slug}`"
+            class="block aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800"
+          >
             <img
               :src="article.image"
               :alt="article.title"
               class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               loading="lazy"
             />
-          </div>
+          </NuxtLink>
 
           <div class="flex flex-1 flex-col justify-between p-6">
             <div>
@@ -52,89 +53,37 @@ const activeArticle = ref<ArticleItem | null>(null)
               </div>
 
               <h3 class="mt-4 text-lg font-bold leading-snug text-slate-900 dark:text-white">
-                {{ article.title }}
+                <NuxtLink
+                  :to="`/articles/${article.slug}`"
+                  class="transition hover:text-amber-600 dark:hover:text-amber-400"
+                >
+                  {{ article.title }}
+                </NuxtLink>
               </h3>
               <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {{ article.excerpt }}
               </p>
             </div>
 
-            <button
-              type="button"
+            <NuxtLink
+              :to="`/articles/${article.slug}`"
               class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 transition hover:text-amber-500 dark:text-amber-400"
-              @click="activeArticle = article"
             >
               <span>اقرأ المقال كاملاً</span>
               <span>←</span>
-            </button>
+            </NuxtLink>
           </div>
         </article>
       </div>
-    </div>
 
-    <!-- Article Reader Modal -->
-    <div
-      v-if="activeArticle"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
-      @click.self="activeArticle = null"
-    >
-      <div
-        class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-navy-950"
-      >
-        <div class="relative aspect-[16/9] w-full overflow-hidden">
-          <img
-            :src="activeArticle.image"
-            :alt="activeArticle.title"
-            class="h-full w-full object-cover"
-          />
-          <button
-            type="button"
-            aria-label="إغلاق المقال"
-            class="absolute top-4 left-4 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white transition hover:bg-amber-500 hover:text-slate-950"
-            @click="activeArticle = null"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div class="p-6 sm:p-8">
-          <div class="flex items-center gap-3 text-xs">
-            <span
-              class="rounded-full bg-amber-500/15 px-3 py-1 font-semibold text-amber-700 dark:text-amber-400"
-            >
-              {{ activeArticle.category }}
-            </span>
-            <span class="text-slate-500 dark:text-slate-400">{{ activeArticle.readTime }}</span>
-          </div>
-
-          <h3 class="mt-4 text-2xl font-bold leading-snug text-slate-900 dark:text-white">
-            {{ activeArticle.title }}
-          </h3>
-
-          <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
-            <p v-for="(paragraph, idx) in activeArticle.content" :key="idx">
-              {{ paragraph }}
-            </p>
-          </div>
-
-          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5 dark:border-slate-800">
-            <a
-              :href="businessInfo.phones[0].whatsapp"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
-            >
-              احجز خدمتك الآن عبر واتساب
-            </a>
-            <button
-              type="button"
-              class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-900"
-              @click="activeArticle = null"
-            >
-              إغلاق
-            </button>
-          </div>
-        </div>
+      <div class="mt-10 text-center" data-aos="fade-up">
+        <NuxtLink
+          to="/articles"
+          class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 shadow-xs transition hover:border-amber-500 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-amber-400 dark:hover:text-amber-400"
+        >
+          <span>عرض جميع المقالات</span>
+          <span>←</span>
+        </NuxtLink>
       </div>
     </div>
   </section>

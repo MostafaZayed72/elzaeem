@@ -1,0 +1,196 @@
+<script setup lang="ts">
+import { businessInfo } from '~/data/business'
+
+const route = useRoute()
+const slug = computed(() => String(route.params.slug || ''))
+
+const article = computed(() =>
+  businessInfo.articles.find((item) => item.slug === slug.value)
+)
+
+if (!article.value) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'المقال غير موجود',
+  })
+}
+
+const relatedArticles = computed(() =>
+  businessInfo.articles.filter((item) => item.slug !== slug.value)
+)
+
+useSeoMeta({
+  title: () => article.value?.seoTitle || businessInfo.fullName,
+  description: () => article.value?.seoDescription || businessInfo.tagline,
+  keywords: () => article.value?.keywords || '',
+  ogTitle: () => article.value?.seoTitle || businessInfo.fullName,
+  ogDescription: () => article.value?.seoDescription || businessInfo.tagline,
+  ogImage: () => article.value?.image || '/images/logo.jpg',
+  ogType: 'article',
+})
+
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: computed(() =>
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: article.value?.title,
+          description: article.value?.seoDescription,
+          image: article.value?.image,
+          datePublished: article.value?.publishedAt,
+          author: {
+            '@type': 'Organization',
+            name: businessInfo.fullName,
+          },
+        })
+      ),
+    },
+  ],
+})
+</script>
+
+<template>
+  <article v-if="article" class="py-12 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav
+        class="mb-8 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400"
+        aria-label="مسار التنقل"
+      >
+        <NuxtLink to="/" class="transition hover:text-amber-600 dark:hover:text-amber-400">
+          الرئيسية
+        </NuxtLink>
+        <span>/</span>
+        <NuxtLink to="/articles" class="transition hover:text-amber-600 dark:hover:text-amber-400">
+          المقالات
+        </NuxtLink>
+        <span>/</span>
+        <span class="font-semibold text-slate-900 dark:text-white">{{ article.title }}</span>
+      </nav>
+
+      <!-- Meta & Title -->
+      <header data-aos="fade-up">
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <span
+            class="rounded-full bg-amber-500/15 px-3.5 py-1 font-semibold text-amber-700 dark:text-amber-400"
+          >
+            {{ article.category }}
+          </span>
+          <span class="text-slate-500 dark:text-slate-400">{{ article.readTime }}</span>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <time :datetime="article.publishedAt" class="text-slate-500 dark:text-slate-400">
+            {{ article.publishedAt }}
+          </time>
+        </div>
+
+        <h1 class="mt-4 text-3xl font-bold leading-snug text-slate-900 sm:text-4xl dark:text-white">
+          {{ article.title }}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          {{ article.excerpt }}
+        </p>
+      </header>
+
+      <!-- Cover Image -->
+      <div
+        class="mt-8 overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 shadow-lg dark:border-slate-800 dark:bg-slate-900"
+        data-aos="fade-up"
+      >
+        <img
+          :src="article.image"
+          :alt="article.title"
+          class="aspect-[16/9] w-full object-cover"
+        />
+      </div>
+
+      <!-- Article Body -->
+      <div
+        class="mt-10 space-y-6 text-base leading-loose text-slate-700 sm:text-lg dark:text-slate-300"
+        data-aos="fade-up"
+      >
+        <p v-for="(paragraph, idx) in article.content" :key="idx">
+          {{ paragraph }}
+        </p>
+      </div>
+
+      <!-- CTA Box -->
+      <div
+        class="mt-12 rounded-3xl border border-amber-500/30 bg-gradient-to-l from-navy-900 to-slate-900 p-7 text-white shadow-xl sm:p-9"
+        data-aos="fade-up"
+      >
+        <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-xl font-bold sm:text-2xl">
+              تحتاج إلى نقل أو رفع أثاثك بأمان؟
+            </h2>
+            <p class="mt-2 text-sm text-slate-300">
+              تواصل مع {{ businessInfo.fullName }} الآن لحجز الونش الهيدروليك أو طلب معاينة فورية.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a
+              :href="businessInfo.phones[0].tel"
+              class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+            >
+              <span>اتصل الآن</span>
+              <span dir="ltr">{{ businessInfo.phones[0].display }}</span>
+            </a>
+            <a
+              :href="businessInfo.phones[0].whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500/20"
+            >
+              <WhatsappIcon class="h-4 w-4 text-[#25D366]" />
+              <span>واتساب</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Articles -->
+      <section v-if="relatedArticles.length" class="mt-16 border-t border-slate-200 pt-12 dark:border-slate-800">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+            مقالات ذات صلة
+          </h2>
+          <NuxtLink
+            to="/articles"
+            class="text-sm font-bold text-amber-600 hover:text-amber-500 dark:text-amber-400"
+          >
+            عرض جميع المقالات ←
+          </NuxtLink>
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <article
+            v-for="rel in relatedArticles"
+            :key="rel.id"
+            class="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/70"
+          >
+            <NuxtLink :to="`/articles/${rel.slug}`" class="block aspect-[16/9] overflow-hidden">
+              <img
+                :src="rel.image"
+                :alt="rel.title"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </NuxtLink>
+            <div class="p-5">
+              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                {{ rel.category }}
+              </span>
+              <h3 class="mt-2 text-base font-bold text-slate-900 dark:text-white">
+                <NuxtLink :to="`/articles/${rel.slug}`" class="hover:text-amber-600 dark:hover:text-amber-400">
+                  {{ rel.title }}
+                </NuxtLink>
+              </h3>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </article>
+</template>

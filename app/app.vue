@@ -5,14 +5,7 @@
     <SiteHeader />
 
     <main class="flex-1">
-      <HeroSection />
-      <ServicesSection />
-      <GallerySection />
-      <WhyUsSection />
-      <ProcessSection />
-      <TestimonialsSection />
-      <ArticlesSection />
-      <ContactSection />
+      <NuxtPage />
     </main>
 
     <SiteFooter />

@@ -4,12 +4,12 @@ import { businessInfo } from '~/data/business'
 const mobileMenuOpen = ref(false)
 
 const navLinks = [
-  { label: 'الرئيسية', href: '#hero' },
-  { label: 'خدماتنا', href: '#services' },
-  { label: 'معرض الأعمال', href: '#gallery' },
-  { label: 'آراء العملاء', href: '#testimonials' },
-  { label: 'المقالات', href: '#articles' },
-  { label: 'تواصل معنا', href: '#contact' },
+  { label: 'الرئيسية', to: '/#hero' },
+  { label: 'خدماتنا', to: '/#services' },
+  { label: 'معرض الأعمال', to: '/#gallery' },
+  { label: 'آراء العملاء', to: '/#testimonials' },
+  { label: 'المقالات', to: '/articles' },
+  { label: 'تواصل معنا', to: '/#contact' },
 ]
 
 function closeMenu() {
@@ -23,24 +23,24 @@ function closeMenu() {
   >
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <!-- Brand -->
-      <a
-        href="#hero"
+      <NuxtLink
+        to="/"
         aria-label="مكتب الحاج محمد الزعيم للنقل ورفع الأثاث"
         class="flex items-center focus:outline-none"
       >
         <BrandLogo size="md" />
-      </a>
+      </NuxtLink>
 
       <!-- Desktop Nav -->
       <nav class="hidden items-center gap-7 lg:flex" aria-label="التنقل الرئيسي">
-        <a
+        <NuxtLink
           v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
+          :key="link.to"
+          :to="link.to"
           class="text-sm font-medium text-slate-600 transition-colors hover:text-amber-600 dark:text-slate-300 dark:hover:text-amber-400"
         >
           {{ link.label }}
-        </a>
+        </NuxtLink>
       </nav>
 
       <!-- Actions -->
@@ -115,15 +115,15 @@ function closeMenu() {
       class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-navy-950"
     >
       <nav class="flex flex-col gap-3" aria-label="قائمة الجوال">
-        <a
+        <NuxtLink
           v-for="link in navLinks"
-          :key="link.href"
-          :href="link.href"
+          :key="link.to"
+          :to="link.to"
           class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-amber-600 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-amber-400"
           @click="closeMenu"
         >
           {{ link.label }}
-        </a>
+        </NuxtLink>
         <a
           :href="businessInfo.phones[0].tel"
           class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950"

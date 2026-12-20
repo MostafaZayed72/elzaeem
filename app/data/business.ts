@@ -80,7 +80,7 @@ export const businessInfo = {
       title: 'سيارات نقل مغلقة ومجهزة',
       description:
         'أسطول من أحدث السيارات المغلقة المخصصة لنقل الأثاث والبضائع بجميع أنواعها لحمايتها من الأتربة والأمطار والصدمات.',
-      image: '/images/gallery-truck.jpg',
+      image: '/images/service-trucks.jpg',
       icon: 'truck',
     },
     {
@@ -88,7 +88,7 @@ export const businessInfo = {
       title: 'أوناش هيدروليك للرفع والتنزيل',
       description:
         'أوناش هيدروليك حديثة لرفع وتنزيل الأثاث من الأدوار المرتفعة والمداخل الضيقة بكل سلاسة ودون أي احتكاك.',
-      image: '/images/gallery-winch.jpg',
+      image: '/images/service-winch.jpg',
       icon: 'winch',
     },
     {
@@ -96,7 +96,7 @@ export const businessInfo = {
       title: 'فك وتركيب الأثاث والتكييفات',
       description:
         'نجارون محترفون لفك وتركيب غرف النوم والمطابخ، وفنيو تكييف متخصصون لفك وإعادة تركيب التكييفات بدقة.',
-      image: '/images/gallery-carpentry.jpg',
+      image: '/images/service-carpentry.jpg',
       icon: 'tools',
     },
     {
@@ -104,7 +104,7 @@ export const businessInfo = {
       title: 'تغليف الصيني والتحف والمطبخ',
       description:
         'تغليف شامل لمحتويات المطبخ والصيني والزجاج والتحف والقطع الحساسة داخل كراتين مبطنة ومخصصة.',
-      image: '/images/gallery-packing.jpg',
+      image: '/images/service-packing.jpg',
       icon: 'box',
     },
     {
@@ -112,7 +112,7 @@ export const businessInfo = {
       title: 'عمالة مدربة وذات خبرة',
       description:
         'عمالة مدربة بعناية على حمل وتحميل الأثاث الثقيل والقطع القابلة للكسر بأعلى درجات الحرص والأمان.',
-      image: '/images/gallery-team.jpg',
+      image: '/images/service-workers.jpg',
       icon: 'shield',
     },
     {
@@ -120,7 +120,7 @@ export const businessInfo = {
       title: 'شراء الأثاث والأجهزة المستعملة',
       description:
         'نشتري الأثاث والأجهزة الكهربائية المستعملة في الإسكندرية بأفضل تقييم وسرعة في المعاينة والنقل.',
-      image: '/images/gallery-crane.jpg',
+      image: '/images/service-used.jpg',
       icon: 'refresh',
     },
   ],
@@ -254,7 +254,7 @@ export const businessInfo = {
       category: 'تنظيم النقل',
       readTime: '٣ دقائق قراءة',
       publishedAt: '2026-12-19',
-      image: '/images/gallery-truck.jpg',
+      image: '/images/service-trucks.jpg',
       excerpt:
         'خطة العمل المتكاملة من الفك والتغليف صباحاً حتى التركيب والتشغيل في منزلك الجديد قبل نهاية اليوم.',
       seoTitle: 'كيف ننجز نقل شقتك بالكامل في يوم واحد؟ | مكتب الحاج محمد الزعيم',

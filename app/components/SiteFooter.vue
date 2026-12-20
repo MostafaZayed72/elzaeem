@@ -47,9 +47,32 @@ import { businessInfo } from '~/data/business'
       </div>
 
       <div
-        class="mt-8 border-t border-slate-200/80 pt-6 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-500"
+        class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row dark:border-slate-800/80 dark:text-slate-400"
       >
-        جميع الحقوق محفوظة © {{ new Date().getFullYear() }} {{ businessInfo.fullName }}
+        <p>
+          جميع الحقوق محفوظة © {{ new Date().getFullYear() }} {{ businessInfo.fullName }}
+        </p>
+
+        <a
+          :href="`https://wa.me/201099658770?text=${encodeURIComponent('مرحباً، أريد الاستفسار عن إنشاء موقع مثل موقع مكتب الحاج محمد الزعيم عبر منصة Zaydex')}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-3.5 py-1.5 shadow-xs transition-all hover:bg-slate-200 hover:shadow-sm dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+          dir="ltr"
+        >
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Powered by</span>
+          <img
+            src="/images/zaydex/logo.png"
+            alt="Zaydex"
+            class="h-5 w-auto object-contain transition-transform group-hover:scale-105 dark:hidden"
+          />
+          <img
+            src="/images/zaydex/logo-dark.png"
+            alt="Zaydex"
+            class="hidden h-5 w-auto object-contain transition-transform group-hover:scale-105 dark:block"
+          />
+          <span class="text-xs font-black tracking-tight text-slate-900 dark:text-white">Zaydex</span>
+        </a>
       </div>
     </div>
   </footer>

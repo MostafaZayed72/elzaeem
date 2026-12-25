@@ -9,7 +9,7 @@ const latestArticles = computed(() => getPublishedArticles().slice(0, 3))
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           المقالات والنصائح
         </span>
@@ -45,7 +45,7 @@ const latestArticles = computed(() => getPublishedArticles().slice(0, 3))
             <div>
               <div class="flex items-center justify-between gap-2 text-xs">
                 <span
-                  class="rounded-full bg-amber-500/10 px-3 py-1 font-semibold text-amber-700 dark:text-amber-400"
+                  class="rounded-full bg-brand-500/10 px-3 py-1 font-semibold text-brand-700 dark:text-brand-400"
                 >
                   {{ article.category }}
                 </span>
@@ -57,7 +57,7 @@ const latestArticles = computed(() => getPublishedArticles().slice(0, 3))
               <h3 class="mt-4 text-lg font-bold leading-snug text-slate-900 dark:text-white">
                 <NuxtLink
                   :to="`/articles/${article.slug}`"
-                  class="transition hover:text-amber-600 dark:hover:text-amber-400"
+                  class="transition hover:text-brand-600 dark:hover:text-brand-400"
                 >
                   {{ article.title }}
                 </NuxtLink>
@@ -69,7 +69,7 @@ const latestArticles = computed(() => getPublishedArticles().slice(0, 3))
 
             <NuxtLink
               :to="`/articles/${article.slug}`"
-              class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-600 transition hover:text-amber-500 dark:text-amber-400"
+              class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition hover:text-brand-500 dark:text-brand-400"
             >
               <span>اقرأ المقال كاملاً</span>
               <span>←</span>
@@ -81,7 +81,7 @@ const latestArticles = computed(() => getPublishedArticles().slice(0, 3))
       <div class="mt-10 text-center" data-aos="fade-up">
         <NuxtLink
           to="/articles"
-          class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 shadow-xs transition hover:border-amber-500 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-amber-400 dark:hover:text-amber-400"
+          class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 shadow-xs transition hover:border-brand-500 hover:text-brand-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-brand-400 dark:hover:text-brand-400"
         >
           <span>عرض جميع المقالات</span>
           <span>←</span>

@@ -5,12 +5,12 @@ import { businessInfo } from '~/data/business'
 <template>
   <section
     id="testimonials"
-    class="border-y border-slate-200/70 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/70 dark:bg-navy-900/40"
+    class="border-y border-slate-200/70 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/70 dark:bg-brand-900/40"
   >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           آراء عملائنا
         </span>
@@ -26,7 +26,7 @@ import { businessInfo } from '~/data/business'
         <article
           v-for="(review, index) in businessInfo.testimonials"
           :key="review.id"
-          class="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:border-amber-500/40 dark:border-slate-800 dark:bg-slate-900/80"
+          class="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:border-brand-500/40 dark:border-slate-800 dark:bg-slate-900/80"
           data-aos="fade-up"
           :data-aos-delay="(index % 2) * 100"
         >
@@ -63,7 +63,7 @@ import { businessInfo } from '~/data/business'
               </div>
             </div>
             <span
-              class="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-700 dark:text-amber-400"
+              class="rounded-full bg-brand-500/10 px-3 py-1 text-xs font-medium text-brand-700 dark:text-brand-400"
             >
               {{ review.service }}
             </span>

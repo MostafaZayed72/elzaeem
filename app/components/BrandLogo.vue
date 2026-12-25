@@ -22,18 +22,18 @@ const sizeClasses: Record<NonNullable<Props['size']>, string> = {
     <div
       v-if="decorative"
       aria-hidden="true"
-      class="absolute -inset-3 rounded-full bg-gradient-to-tr from-amber-500/25 via-amber-400/10 to-slate-900/10 blur-xl dark:from-amber-400/25 dark:via-amber-500/15 dark:to-sky-500/10"
+      class="absolute -inset-3 rounded-full bg-gradient-to-tr from-brand-600/35 via-brand-400/15 to-amber-500/20 blur-xl dark:from-brand-500/30 dark:via-brand-400/15 dark:to-amber-400/15"
     />
     <div
       :class="[
         sizeClasses[props.size],
-        'relative overflow-hidden rounded-full bg-navy-900 ring-amber-500/80 shadow-lg shadow-slate-900/15 transition-all duration-300 dark:ring-amber-400/90 dark:shadow-amber-500/15',
+        'relative overflow-hidden rounded-full bg-brand-900 ring-brand-600/85 shadow-lg shadow-brand-950/20 transition-all duration-300 dark:ring-brand-400/90 dark:shadow-brand-500/20',
       ]"
     >
       <img
         src="/images/logo.jpg"
         alt="شعار مكتب الحاج محمد الزعيم للنقل ورفع الأثاث"
-        class="h-full w-full scale-[1.06] rounded-full object-cover object-center"
+        class="h-full w-full rounded-full object-cover object-center"
         loading="eager"
       />
     </div>

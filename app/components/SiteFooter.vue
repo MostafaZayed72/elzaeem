@@ -3,7 +3,7 @@ import { businessInfo } from '~/data/business'
 </script>
 
 <template>
-  <footer class="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-navy-950">
+  <footer class="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-brand-950">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
         <div class="flex items-center gap-4">
@@ -22,7 +22,7 @@ import { businessInfo } from '~/data/business'
           <a
             :href="businessInfo.phones[0].tel"
             dir="ltr"
-            class="font-semibold text-slate-700 transition hover:text-amber-600 dark:text-slate-300 dark:hover:text-amber-400"
+            class="font-semibold text-slate-700 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
           >
             {{ businessInfo.phones[0].display }}
           </a>
@@ -30,7 +30,7 @@ import { businessInfo } from '~/data/business'
           <a
             :href="businessInfo.phones[1].tel"
             dir="ltr"
-            class="font-semibold text-slate-700 transition hover:text-amber-600 dark:text-slate-300 dark:hover:text-amber-400"
+            class="font-semibold text-slate-700 transition hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400"
           >
             {{ businessInfo.phones[1].display }}
           </a>

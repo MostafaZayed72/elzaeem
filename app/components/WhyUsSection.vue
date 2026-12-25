@@ -5,13 +5,13 @@ import { businessInfo } from '~/data/business'
 <template>
   <section
     id="why-us"
-    class="border-y border-slate-200/70 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/70 dark:bg-navy-900/40"
+    class="border-y border-slate-200/70 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/70 dark:bg-brand-900/40"
   >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <!-- 3 Pillars -->
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           لماذا مكتب الحاج محمد الزعيم؟
         </span>
@@ -29,7 +29,7 @@ import { businessInfo } from '~/data/business'
           :data-aos-delay="idx * 100"
         >
           <div
-            class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-500/15 text-xl font-bold text-amber-600 ring-2 ring-amber-500/30 dark:text-amber-400 dark:ring-amber-400/30"
+            class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-500/15 text-xl font-bold text-brand-600 ring-2 ring-brand-500/30 dark:text-brand-400 dark:ring-brand-400/30"
           >
             {{ idx + 1 }}
           </div>
@@ -44,13 +44,13 @@ import { businessInfo } from '~/data/business'
 
       <!-- Used Furniture Banner -->
       <div
-        class="mt-12 overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-l from-navy-900 to-slate-900 p-8 text-white shadow-xl sm:p-10 dark:border-amber-400/30 dark:from-navy-900 dark:to-slate-950"
+        class="mt-12 overflow-hidden rounded-3xl border border-brand-500/30 bg-gradient-to-l from-brand-900 to-slate-900 p-8 text-white shadow-xl sm:p-10 dark:border-brand-400/30 dark:from-brand-900 dark:to-slate-950"
         data-aos="fade-up"
       >
         <div class="grid items-center gap-8 lg:grid-cols-12">
           <div class="lg:col-span-8">
             <span
-              class="inline-block rounded-full bg-amber-400/15 px-3.5 py-1 text-xs font-semibold text-amber-300"
+              class="inline-block rounded-full bg-brand-400/15 px-3.5 py-1 text-xs font-semibold text-brand-400"
             >
               خدمة خاصة في الإسكندرية
             </span>
@@ -66,7 +66,7 @@ import { businessInfo } from '~/data/business'
                 :key="item"
                 class="flex items-center gap-2 text-sm text-slate-200"
               >
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-slate-950">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">
                   ✓
                 </span>
                 <span>{{ item }}</span>
@@ -79,7 +79,7 @@ import { businessInfo } from '~/data/business'
               :href="businessInfo.phones[0].whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 px-6 py-3.5 text-center text-sm font-bold text-slate-950 shadow-lg transition hover:bg-amber-400 lg:w-auto"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-3.5 text-center text-sm font-bold text-white shadow-lg transition hover:bg-brand-500 lg:w-auto"
             >
               أرسل الصور عبر واتساب للتقييم
             </a>

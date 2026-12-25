@@ -26,7 +26,7 @@ onUnmounted(() => {
     class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent"
   >
     <div
-      class="h-full bg-gradient-to-l from-amber-400 via-amber-500 to-yellow-300 shadow-[0_0_10px_rgba(245,158,11,0.6)] transition-[width] duration-75 ease-out"
+      class="h-full bg-gradient-to-l from-brand-700 via-brand-500 to-brand-400 shadow-[0_0_10px_rgba(22,163,74,0.65)] transition-[width] duration-75 ease-out"
       :style="{ width: `${progress}%` }"
     />
   </div>

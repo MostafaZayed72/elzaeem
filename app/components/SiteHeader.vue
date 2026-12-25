@@ -19,7 +19,7 @@ function closeMenu() {
 
 <template>
   <header
-    class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-navy-950/85"
+    class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-brand-950/85"
   >
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <!-- Brand -->
@@ -37,7 +37,7 @@ function closeMenu() {
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="rounded-xl px-3.5 py-2 text-[15px] font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-amber-600 dark:text-slate-100 dark:hover:bg-white/10 dark:hover:text-amber-400"
+          class="rounded-xl px-3.5 py-2 text-[15px] font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-brand-600 dark:text-slate-100 dark:hover:bg-white/10 dark:hover:text-brand-400"
         >
           {{ link.label }}
         </NuxtLink>
@@ -47,7 +47,7 @@ function closeMenu() {
       <div class="flex items-center gap-2.5">
         <a
           :href="businessInfo.phones[0].tel"
-          class="hidden items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-[15px] font-bold text-slate-950 shadow-sm shadow-amber-500/20 transition hover:bg-amber-400 sm:inline-flex"
+          class="hidden items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-[15px] font-bold text-white shadow-sm shadow-brand-600/20 transition hover:bg-brand-500 sm:inline-flex"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -112,21 +112,21 @@ function closeMenu() {
     <!-- Mobile Nav Drawer -->
     <div
       v-if="mobileMenuOpen"
-      class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-navy-950"
+      class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-brand-950"
     >
       <nav class="flex flex-col gap-3" aria-label="قائمة الجوال">
         <NuxtLink
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-amber-600 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-amber-400"
+          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-brand-600 dark:text-slate-200 dark:hover:bg-slate-900 dark:hover:text-brand-400"
           @click="closeMenu"
         >
           {{ link.label }}
         </NuxtLink>
         <a
           :href="businessInfo.phones[0].tel"
-          class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950"
+          class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white"
           @click="closeMenu"
         >
           <span>اتصل الآن:</span>

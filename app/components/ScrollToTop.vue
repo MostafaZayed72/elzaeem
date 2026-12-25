@@ -48,7 +48,7 @@ onUnmounted(() => {
       type="button"
       aria-label="العودة إلى أعلى الصفحة"
       title="العودة للأعلى"
-      class="group fixed right-5 bottom-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-xl shadow-slate-900/15 backdrop-blur-md transition hover:-translate-y-1 hover:text-amber-600 dark:bg-navy-900/90 dark:text-slate-100 dark:shadow-black/40 dark:hover:text-amber-400"
+      class="group fixed right-5 bottom-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow-xl shadow-slate-900/15 backdrop-blur-md transition hover:-translate-y-1 hover:text-brand-600 dark:bg-brand-900/90 dark:text-slate-100 dark:shadow-black/40 dark:hover:text-brand-400"
       @click="scrollToTop"
     >
       <!-- Circular Progress SVG -->
@@ -74,7 +74,7 @@ onUnmounted(() => {
           stroke="currentColor"
           stroke-width="3"
           stroke-linecap="round"
-          class="text-amber-500 transition-[stroke-dashoffset] duration-75 ease-out dark:text-amber-400"
+          class="text-brand-600 transition-[stroke-dashoffset] duration-75 ease-out dark:text-brand-400"
           :stroke-dasharray="circumference"
           :stroke-dashoffset="dashOffset"
         />

@@ -76,11 +76,11 @@ useHead({
         class="mb-8 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400"
         aria-label="مسار التنقل"
       >
-        <NuxtLink to="/" class="transition hover:text-amber-600 dark:hover:text-amber-400">
+        <NuxtLink to="/" class="transition hover:text-brand-600 dark:hover:text-brand-400">
           الرئيسية
         </NuxtLink>
         <span>/</span>
-        <NuxtLink to="/articles" class="transition hover:text-amber-600 dark:hover:text-amber-400">
+        <NuxtLink to="/articles" class="transition hover:text-brand-600 dark:hover:text-brand-400">
           المقالات
         </NuxtLink>
         <span>/</span>
@@ -91,7 +91,7 @@ useHead({
       <header data-aos="fade-up">
         <div class="flex flex-wrap items-center gap-3 text-xs">
           <span
-            class="rounded-full bg-amber-500/15 px-3.5 py-1 font-semibold text-amber-700 dark:text-amber-400"
+            class="rounded-full bg-brand-500/15 px-3.5 py-1 font-semibold text-brand-700 dark:text-brand-400"
           >
             {{ article.category }}
           </span>
@@ -145,7 +145,7 @@ useHead({
 
       <!-- CTA Box -->
       <div
-        class="mt-12 rounded-3xl border border-amber-500/30 bg-gradient-to-l from-navy-900 to-slate-900 p-7 text-white shadow-xl sm:p-9"
+        class="mt-12 rounded-3xl border border-brand-500/30 bg-gradient-to-l from-brand-900 to-slate-900 p-7 text-white shadow-xl sm:p-9"
         data-aos="fade-up"
       >
         <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
@@ -160,7 +160,7 @@ useHead({
           <div class="flex flex-wrap gap-3">
             <a
               :href="businessInfo.phones[0].tel"
-              class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+              class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-500"
             >
               <span>اتصل الآن</span>
               <span dir="ltr">{{ businessInfo.phones[0].display }}</span>
@@ -186,7 +186,7 @@ useHead({
           </h2>
           <NuxtLink
             to="/articles"
-            class="text-sm font-bold text-amber-600 hover:text-amber-500 dark:text-amber-400"
+            class="text-sm font-bold text-brand-600 hover:text-brand-500 dark:text-brand-400"
           >
             عرض جميع المقالات ←
           </NuxtLink>
@@ -206,11 +206,11 @@ useHead({
               />
             </NuxtLink>
             <div class="p-5">
-              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">
+              <span class="text-xs font-semibold text-brand-600 dark:text-brand-400">
                 {{ rel.category }}
               </span>
               <h3 class="mt-2 text-base font-bold text-slate-900 dark:text-white">
-                <NuxtLink :to="`/articles/${rel.slug}`" class="hover:text-amber-600 dark:hover:text-amber-400">
+                <NuxtLink :to="`/articles/${rel.slug}`" class="hover:text-brand-600 dark:hover:text-brand-400">
                   {{ rel.title }}
                 </NuxtLink>
               </h3>

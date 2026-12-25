@@ -22,7 +22,7 @@ const filteredGallery = computed(() => {
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           معرض الأعمال والمعدات
         </span>
@@ -43,8 +43,8 @@ const filteredGallery = computed(() => {
           class="rounded-full px-4 py-2 text-sm font-medium transition"
           :class="
             selectedCategory === cat
-              ? 'bg-amber-500 font-bold text-slate-950 shadow-sm shadow-amber-500/20'
-              : 'border border-slate-200 bg-white text-slate-700 hover:border-amber-500/50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+              ? 'bg-brand-600 font-bold text-white shadow-sm shadow-brand-600/20'
+              : 'border border-slate-200 bg-white text-slate-700 hover:border-brand-500/50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
           "
           @click="selectedCategory = cat"
         >
@@ -73,10 +73,10 @@ const filteredGallery = computed(() => {
           </div>
 
           <div
-            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-950/60 to-transparent p-5 pt-12"
+            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-950/95 via-brand-950/60 to-transparent p-5 pt-12"
           >
             <span
-              class="inline-block rounded-full bg-amber-500/90 px-3 py-0.5 text-[11px] font-bold text-slate-950"
+              class="inline-block rounded-full bg-brand-600/95 px-3 py-0.5 text-[11px] font-bold text-white"
             >
               {{ item.category }}
             </span>
@@ -95,12 +95,12 @@ const filteredGallery = computed(() => {
       @click.self="activePhoto = null"
     >
       <div
-        class="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-700 bg-navy-950 shadow-2xl"
+        class="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl border border-slate-700 bg-brand-950 shadow-2xl"
       >
         <button
           type="button"
           aria-label="إغلاق الصورة"
-          class="absolute top-4 left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/80 text-white transition hover:bg-amber-500 hover:text-slate-950"
+          class="absolute top-4 left-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-slate-900/80 text-white transition hover:bg-brand-600 hover:text-white"
           @click="activePhoto = null"
         >
           ✕
@@ -112,14 +112,14 @@ const filteredGallery = computed(() => {
         />
         <div class="flex items-center justify-between gap-4 p-5 text-white">
           <div>
-            <span class="text-xs font-semibold text-amber-400">{{ activePhoto.category }}</span>
+            <span class="text-xs font-semibold text-brand-400">{{ activePhoto.category }}</span>
             <h3 class="text-lg font-bold">{{ activePhoto.title }}</h3>
           </div>
           <a
             :href="businessInfo.phones[0].whatsapp"
             target="_blank"
             rel="noopener noreferrer"
-            class="shrink-0 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400"
+            class="shrink-0 rounded-xl bg-brand-600 px-4 py-2 text-xs font-bold text-white hover:bg-brand-500"
           >
             احجز خدمة مماثلة
           </a>

@@ -17,7 +17,7 @@ import { businessInfo } from '~/data/business'
     <a
       :href="businessInfo.phones[0].tel"
       aria-label="اتصال مباشر"
-      class="flex h-13 w-13 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30 transition hover:scale-105 hover:bg-amber-400"
+      class="flex h-13 w-13 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/35 transition hover:scale-105 hover:bg-brand-500"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

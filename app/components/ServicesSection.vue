@@ -7,7 +7,7 @@ import { businessInfo } from '~/data/business'
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           خدماتنا
         </span>
@@ -23,7 +23,7 @@ import { businessInfo } from '~/data/business'
         <article
           v-for="(service, index) in businessInfo.services"
           :key="service.id"
-          class="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/50 hover:shadow-xl hover:shadow-amber-500/5 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-amber-400/50"
+          class="group relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50 hover:shadow-xl hover:shadow-brand-600/5 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-brand-400/50"
           data-aos="fade-up"
           :data-aos-delay="(index % 3) * 100"
         >
@@ -35,10 +35,10 @@ import { businessInfo } from '~/data/business'
               loading="lazy"
             />
             <div
-              class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"
+              class="absolute inset-0 bg-gradient-to-t from-brand-950/60 via-transparent to-transparent"
             />
             <div
-              class="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-slate-950 shadow-lg"
+              class="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg"
             >
               <!-- Truck -->
               <svg

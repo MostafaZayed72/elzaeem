@@ -7,7 +7,7 @@ import { businessInfo } from '~/data/business'
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           آلية العمل
         </span>
@@ -29,7 +29,7 @@ import { businessInfo } from '~/data/business'
         >
           <div class="flex items-center justify-between">
             <span
-              class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-500 text-base font-bold text-slate-950 shadow-sm shadow-amber-500/20"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-base font-bold text-white shadow-sm shadow-brand-600/20"
             >
               {{ item.step }}
             </span>

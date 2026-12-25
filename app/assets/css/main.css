@@ -11,35 +11,22 @@
 
 @theme {
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --color-navy-900: #0a192f;
-  --color-navy-950: #050d1a;
+  --color-brand-400: #4ade80;
+  --color-brand-500: #16a34a;
+  --color-brand-600: #0f7a36;
+  --color-brand-700: #0b5d28;
+  --color-brand-900: #063d1b;
+  --color-brand-950: #031f0e;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-slate-50 font-medium text-slate-900 antialiased transition-colors duration-300 selection:bg-amber-500/25 selection:text-amber-900 dark:bg-navy-950 dark:text-slate-100 dark:selection:text-amber-200;
-  }
-
-  button,
-  [role="button"],
-  a,
-  select,
-  summary,
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"] {
-    cursor: pointer;
-  }
-
-  button:disabled,
-  [aria-disabled="true"] {
-    cursor: not-allowed;
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-300 selection:bg-brand-500/25 selection:text-brand-900 dark:bg-brand-950 dark:text-slate-100 dark:selection:text-brand-400;
   }
 
   ::-webkit-scrollbar {
@@ -47,10 +34,10 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-slate-100 dark:bg-navy-950;
+    @apply bg-slate-100 dark:bg-brand-950;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-slate-300 hover:bg-amber-500/80 dark:bg-slate-700 dark:hover:bg-amber-400/80;
+    @apply rounded-full bg-slate-300 hover:bg-brand-600/80 dark:bg-emerald-900 dark:hover:bg-brand-500/80;
   }
 }

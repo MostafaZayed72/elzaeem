@@ -5,7 +5,7 @@ import { businessInfo } from '~/data/business'
 <template>
   <section
     id="hero"
-    class="relative flex min-h-[calc(100svh-4.5rem)] w-full items-center overflow-hidden bg-navy-950 py-14 sm:py-20"
+    class="relative flex min-h-[calc(100svh-4.5rem)] w-full items-center overflow-hidden bg-brand-950 py-14 sm:py-20"
   >
     <!-- Full-bleed Background Video (Responsive for Mobile & Desktop) -->
     <video
@@ -20,16 +20,16 @@ import { businessInfo } from '~/data/business'
       <source src="/videos/hero-moving.mp4" type="video/mp4" />
     </video>
 
-    <!-- Adaptive Contrast Overlay -->
+    <!-- Adaptive Green Contrast Overlay -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/75 to-navy-950/90 lg:bg-gradient-to-l lg:from-navy-950/90 lg:via-navy-950/75 lg:to-navy-950/60"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-950/90 via-brand-950/75 to-brand-950/90 lg:bg-gradient-to-l lg:from-brand-950/92 lg:via-brand-950/75 lg:to-brand-950/60"
     />
 
-    <!-- Subtle Gold Ambient Glow -->
+    <!-- Subtle Green Ambient Glow -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-amber-500/15 blur-3xl"
+      class="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl"
     />
 
     <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -37,9 +37,9 @@ import { businessInfo } from '~/data/business'
         <!-- Text Content -->
         <div class="text-center lg:col-span-7 lg:text-right" data-aos="fade-up">
           <div
-            class="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/15 px-4 py-1.5 text-xs font-semibold text-amber-300 backdrop-blur-sm sm:text-sm"
+            class="inline-flex items-center gap-2 rounded-full border border-brand-400/40 bg-brand-600/25 px-4 py-1.5 text-xs font-semibold text-brand-400 backdrop-blur-sm sm:text-sm"
           >
-            <span class="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+            <span class="h-2 w-2 animate-pulse rounded-full bg-brand-400" />
             <span>{{ businessInfo.area }} • {{ businessInfo.availability }}</span>
           </div>
 
@@ -60,7 +60,7 @@ import { businessInfo } from '~/data/business'
           <div class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
             <a
               :href="businessInfo.phones[0].tel"
-              class="inline-flex items-center gap-2.5 rounded-2xl bg-amber-500 px-6 py-3.5 text-base font-bold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:-translate-y-0.5 hover:bg-amber-400"
+              class="inline-flex items-center gap-2.5 rounded-2xl bg-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:bg-brand-500"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +84,7 @@ import { businessInfo } from '~/data/business'
               :href="businessInfo.phones[0].whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20"
+              class="inline-flex items-center gap-2.5 rounded-2xl border border-white/25 bg-white/10 px-6 py-3.5 text-base font-semibold text-white backdrop-blur-md transition hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-600/25"
             >
               <WhatsappIcon class="h-5 w-5 text-[#25D366]" />
               <span>تواصل عبر واتساب</span>
@@ -119,10 +119,10 @@ import { businessInfo } from '~/data/business'
 
             <!-- Floating badge 1 -->
             <div
-              class="absolute -bottom-1 right-0 rounded-2xl border border-white/15 bg-navy-950/90 px-4 py-2.5 shadow-xl backdrop-blur-md sm:right-2"
+              class="absolute -bottom-1 right-0 rounded-2xl border border-white/15 bg-brand-950/90 px-4 py-2.5 shadow-xl backdrop-blur-md sm:right-2"
             >
               <div class="flex items-center gap-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-amber-400/20 text-amber-400">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500/25 text-brand-400">
                   ✓
                 </span>
                 <div class="text-right">
@@ -134,10 +134,10 @@ import { businessInfo } from '~/data/business'
 
             <!-- Floating badge 2 -->
             <div
-              class="absolute -top-1 left-0 rounded-2xl border border-white/15 bg-navy-950/90 px-4 py-2.5 shadow-xl backdrop-blur-md sm:left-2"
+              class="absolute -top-1 left-0 rounded-2xl border border-white/15 bg-brand-950/90 px-4 py-2.5 shadow-xl backdrop-blur-md sm:left-2"
             >
               <div class="flex items-center gap-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-400">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-amber-400/20 text-amber-400">
                   ★
                 </span>
                 <div class="text-right">

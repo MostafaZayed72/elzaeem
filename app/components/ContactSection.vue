@@ -35,12 +35,12 @@ function submitToWhatsapp() {
 <template>
   <section
     id="contact"
-    class="border-t border-slate-200/70 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/70 dark:bg-navy-900/40"
+    class="border-t border-slate-200/70 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/70 dark:bg-brand-900/40"
   >
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
         <span
-          class="inline-block rounded-full bg-amber-500/10 px-4 py-1 text-sm font-semibold text-amber-700 dark:text-amber-400"
+          class="inline-block rounded-full bg-brand-500/10 px-4 py-1 text-sm font-semibold text-brand-700 dark:text-brand-400"
         >
           تواصل وحجز فوري
         </span>
@@ -60,7 +60,7 @@ function submitToWhatsapp() {
             :key="phone.display"
             class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/80"
           >
-            <div class="text-xs font-semibold text-amber-600 dark:text-amber-400">
+            <div class="text-xs font-semibold text-brand-600 dark:text-brand-400">
               {{ phone.label }}
             </div>
             <div
@@ -72,7 +72,7 @@ function submitToWhatsapp() {
             <div class="mt-4 flex flex-wrap gap-3">
               <a
                 :href="phone.tel"
-                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-500"
               >
                 اتصال مباشر
               </a>
@@ -142,7 +142,7 @@ function submitToWhatsapp() {
                 v-model="form.name"
                 type="text"
                 placeholder="مثال: أحمد محمد"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
               />
             </div>
 
@@ -156,7 +156,7 @@ function submitToWhatsapp() {
                 type="tel"
                 dir="ltr"
                 placeholder="01xxxxxxxxx"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-right text-sm text-slate-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-right text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
               />
             </div>
 
@@ -167,7 +167,7 @@ function submitToWhatsapp() {
               <select
                 id="service-type"
                 v-model="form.service"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
               >
                 <option v-for="option in serviceOptions" :key="option" :value="option">
                   {{ option }}
@@ -184,7 +184,7 @@ function submitToWhatsapp() {
                 v-model="form.location"
                 type="text"
                 placeholder="مثال: من سيدي بشر إلى سموحة - الإسكندرية"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
               />
             </div>
 
@@ -197,14 +197,14 @@ function submitToWhatsapp() {
                 v-model="form.notes"
                 rows="3"
                 placeholder="اكتب أي تفاصيل تساعدنا في تجهيز العرض المناسب..."
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
               />
             </div>
 
             <div class="sm:col-span-2">
               <button
                 type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-500 px-6 py-3.5 text-base font-bold text-slate-950 shadow-md shadow-amber-500/20 transition hover:bg-amber-400"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-md shadow-brand-600/20 transition hover:bg-brand-500"
               >
                 <span>إرسال الطلب عبر واتساب الآن</span>
               </button>

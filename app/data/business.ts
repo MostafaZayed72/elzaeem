@@ -39,8 +39,7 @@ export const businessInfo = {
     'نقل ورفع الأثاث باحتراف وأمان، مع سرعة في التنفيذ واهتمام بكل تفصيلة من أول التحميل لحد التسليم.',
   area: 'الإسكندرية وجميع المحافظات',
   availability: 'متاحون يومياً على مدار الساعة',
-  facebookUrl:
-    'https://www.facebook.com/p/%D9%85%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D8%AD%D8%A7%D8%AC-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B2%D8%B9%D9%8A%D9%85-%D9%84%D9%84%D9%86%D9%82%D9%84-%D9%88-%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%A7%D8%AB%D8%A7%D8%AB-61594651635337/',
+  facebookUrl: 'https://www.facebook.com/elhagmohamedelzaeem/',
   phones: [
     {
       display: '01202170917',
